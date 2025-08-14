@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خوارزمية الفوز باستخدام الكومة - Heapsort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 2px solid #2c3e50;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lecture-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2f7;
+            border-radius: 10px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 2px solid #2c3e50;
+        }
+        
+        .section-title {
+            color: #2980b9;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-left: 10px;
+            color: #e74c3c;
+        }
+        
+        .explanation-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .algorithm-steps {
+            background: #eef2f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 10px;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .code-comment {
+            color: #95a5a6;
+        }
+        
+        .code-keyword {
+            color: #3498db;
+        }
+        
+        .code-function {
+            color: #9b59b6;
+        }
+        
+        .code-variable {
+            color: #2ecc71;
+        }
+        
+        .code-string {
+            color: #e74c3c;
+        }
+        
+        .operations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .operation-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .operation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .operation-title {
+            color: #2980b9;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .operation-title i {
+            margin-left: 10px;
+            color: #e74c3c;
+        }
+        
+        .example-output {
+            background: #f8f9fa;
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+        
+        .comparison {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 20px;
+        }
+        
+        .comparison-item {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-title {
+            text-align: center;
+            color: #2980b9;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .visual-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .tree-node {
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: bold;
+            position: relative;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+        
+        .tree-node.active {
+            background: #e74c3c;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .tree-line {
+            position: absolute;
+            background: #2c3e50;
+            z-index: 1;
+        }
+        
+        .heap-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .heap-node {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .heap-node.root {
+            background: #e74c3c;
+        }
+        
+        .heap-node.last {
+            background: #2ecc71;
+        }
+        
+        .heap-node.active {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .algorithm-animation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .animation-controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .animation-btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .animation-btn:hover {
+            background: #2980b9;
+        }
+        
+        .status-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #3498db);
+            transition: width 0.5s ease;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .warning-box p {
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .team-name {
+            color: #d35400;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .algorithm-analysis {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #8e44ad;
+        }
+        
+        .complexity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .complexity-table th, .complexity-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .complexity-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .complexity-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .array-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .array-element {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .array-element.active {
+            background: #e74c3c;
+            transform: scale(1.1);
+        }
+        
+        .array-element.sorted {
+            background: #2ecc71;
+        }
+        
+        @media (max-width: 768px) {
+            .lecture-info, .comparison {
+                flex-direction: column;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .tree-node {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            
+            .heap-node, .array-element {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sort-amount-down"></i> المحاضرة 2: خوارزمية الفوز باستخدام الكومة (Heapsort)</h1>
+            <p>جامعة حمص - كلية الهندسة المعلوماتية - السنة الثانية</p>
+            
+            <div class="lecture-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-user"></i> المحاضر</h3>
+                    <p>ناديا خرسان</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-book"></i> المادة</h3>
+                    <p>الخوارزميات وبنى المعطيات 2</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-code"></i> النوع</h3>
+                    <p>خوارزميات فرز البيانات</p>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <h3><i class="fas fa-exclamation-triangle"></i> تنويه هام</h3>
+                <p>
+                    هذا العمل هو جهد طلابي من <span class="team-name">فريق Pixel Team</span> يهدف إلى تسهيل فهم خوارزمية فرز الكومة (Heapsort). 
+                    هذا العمل لا يُغني عن حضور المحاضرات أو الدراسة من المصادر الرسمية، بل هو أداة مساعدة للفهم والتطبيق العملي.
+                    يُرجى الرجوع إلى المصادر الأكاديمية والمحاضرات الرسمية للحصول على المعلومات الدقيقة والكاملة.
+                </p>
+            </div>
+        </header>
+        
+        <!-- مقدمة عن خوارزمية Heapsort -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> مقدمة عن خوارزمية فرز الكومة</h2>
+            
+            <div class="explanation-box">
+                <p>خوارزمية Heapsort (فرز الكومة) هي خوارزمية فرز فعالة تستخدم بنية بيانات الكومة (Heap) لفرز عناصر المصفوفة. تتميز بكونها في مكان (In-place) وتعقيد زمني قدره O(n log n) في أسوأ الحالات.</p>
+                
+                <h3><i class="fas fa-lightbulb"></i> المزايا:</h3>
+                <ul>
+                    <li>تعقيد زمني ثابت O(n log n) في جميع الحالات</li>
+                    <li>فرز في المكان (لا تتطلب ذاكرة إضافية كبيرة)</li>
+                    <li>تستخدم في تطبيقات متعددة مثل أنظمة التشغيل وقواعد البيانات</li>
+                </ul>
+                
+                <h3><i class="fas fa-exclamation-circle"></i> العيوب:</h3>
+                <ul>
+                    <li>ليست مستقرة (قد تغير ترتيب العناصر المتساوية)</li>
+                    <li>أداؤها على البيانات شبه المرتبة ليس الأفضل</li>
+                </ul>
+            </div>
+            
+            <div class="algorithm-steps">
+                <h3><i class="fas fa-list-ol"></i> فكرة الخوارزمية الأساسية:</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>بناء الكومة:</strong> تحويل المصفوفة إلى كومة ثنائية (Binary Heap)
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>استخراج العناصر:</strong> استخراج العنصر الأعلى قيمة (الجذر) ووضعه في نهاية المصفوفة
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>إعادة بناء الكومة:</strong> إعادة ترتيب الكومة بعد إزالة الجذر
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>التكرار:</strong> تكرار الخطوتين 2 و 3 حتى اكتمال الفرز
+                </div>
+            </div>
+        </section>
+        
+        <!-- المفاهيم الأساسية -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> المفاهيم الأساسية</h2>
+            
+            <div class="operations-grid">
+                <div class="operation-card">
+                    <h3 class="operation-title"><i class="fas fa-tree"></i> الشجرة الثنائية الكاملة</h3>
+                    <p>شجرة ثنائية جميع مستوياتها ممتلئة بالعقد ما عدا المستوى الأخير الذي يمكن أن يحوي فراغات من جهة اليمين</p>
+                    <div class="visual-container">
+                        <div class="tree-node">1</div>
+                        <div class="tree-node">2</div>
+                        <div class="tree-node">3</div>
+                        <div class="tree-node">4</div>
+                        <div class="tree-node">5</div>
+                        <div class="tree-node">6</div>
+                    </div>
+                </div>
+                
+                <div class="operation-card">
+                    <h3 class="operation-title"><i class="fas fa-layer-group"></i> الكومة الثنائية (Heap)</h3>
+                    <p>شجرة ثنائية كاملة ومرتبة جزئياً، حيث تكون قيمة أي عقدة أكبر من أو تساوي قيم أولادها (Max-Heap) أو أقل من أو تساوي (Min-Heap)</p>
+                    <div class="heap-container">
+                        <div class="heap-node root">16</div>
+                        <div class="heap-node">14</div>
+                        <div class="heap-node">10</div>
+                        <div class="heap-node">8</div>
+                        <div class="heap-node">7</div>
+                        <div class="heap-node">9</div>
+                        <div class="heap-node">3</div>
+                    </div>
+                </div>
+                
+                <div class="operation-card">
+                    <h3 class="operation-title"><i class="fas fa-project-diagram"></i> تمثيل الكومة بمصفوفة</h3>
+                    <p>يمكن تمثيل الكومة باستخدام مصفوفة حيث:</p>
+                    <ul>
+                        <li>الجذر في الفهرس 0</li>
+                        <li>الأب للعنصر i: (i-1)/2</li>
+                        <li>الابن الأيسر: 2*i+1</li>
+                        <li>الابن الأيمن: 2*i+2</li>
+                    </ul>
+                    <div class="heap-container">
+                        <div class="heap-node root">16</div>
+                        <div class="heap-node">14</div>
+                        <div class="heap-node">10</div>
+                        <div class="heap-node">8</div>
+                        <div class="heap-node">7</div>
+                        <div class="heap-node">9</div>
+                        <div class="heap-node">3</div>
+                    </div>
+                    <div class="array-container">
+                        <div class="array-element">16</div>
+                        <div class="array-element">14</div>
+                        <div class="array-element">10</div>
+                        <div class="array-element">8</div>
+                        <div class="array-element">7</div>
+                        <div class="array-element">9</div>
+                        <div class="array-element">3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3 class="comparison-title">Max-Heap</h3>
+                    <p>الكومة القصوى: قيمة كل عقدة أكبر من أو تساوي قيم أولادها</p>
+                    <div class="heap-container">
+                        <div class="heap-node root">16</div>
+                        <div class="heap-node">14</div>
+                        <div class="heap-node">10</div>
+                        <div class="heap-node">8</div>
+                        <div class="heap-node">7</div>
+                        <div class="heap-node">9</div>
+                        <div class="heap-node">3</div>
+                    </div>
+                </div>
+                
+                <div class="comparison-item">
+                    <h3 class="comparison-title">Min-Heap</h3>
+                    <p>الكومة الصغرى: قيمة كل عقدة أقل من أو تساوي قيم أولادها</p>
+                    <div class="heap-container">
+                        <div class="heap-node root">1</div>
+                        <div class="heap-node">3</div>
+                        <div class="heap-node">2</div>
+                        <div class="heap-node">5</div>
+                        <div class="heap-node">7</div>
+                        <div class="heap-node">4</div>
+                        <div class="heap-node">6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- خطوات الخوارزمية -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-list-ol"></i> خطوات خوارزمية Heapsort</h2>
+            
+            <div class="algorithm-steps">
+                <h3><i class="fas fa-cogs"></i> المرحلة الأولى: بناء الكومة (Build Heap)</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>بدء من منتصف المصفوفة:</strong> نبدأ من العنصر عند الفهرس (n/2 - 1) حيث n هو عدد العناصر
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>تطبيق Heapify:</strong> تطبيق عملية Heapify على كل عقدة بدءاً من الأب الأخير
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>الانتقال للأعلى:</strong> ننتقل للعقد الأعلى ونطبق Heapify حتى نصل للجذر
+                </div>
+                
+                <h3><i class="fas fa-cogs"></i> المرحلة الثانية: فرز العناصر</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>تبديل الجذر والعنصر الأخير:</strong> نبدل بين الجذر (العنصر الأكبر) والعنصر الأخير في الكومة
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>تقليل حجم الكومة:</strong> نقلل حجم الكومة بمقدار 1 (العنصر الأخير أصبح في مكانه الصحيح)
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>تطبيق Heapify على الجذر:</strong> نطبق Heapify على الجذر الجديد لإعادة ترتيب الكومة
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>التكرار:</strong> نكرر الخطوات من 1 إلى 3 حتى يصبح حجم الكومة 1
+                </div>
+            </div>
+            
+            <div class="algorithm-animation">
+                <h3><i class="fas fa-play-circle"></i> محاكاة خطوات خوارزمية Heapsort</h3>
+                
+                <div class="array-container" id="heapsortArray">
+                    <!-- سيتم إضافة العناصر ديناميكياً هنا -->
+                </div>
+                
+                <div class="animation-controls">
+                    <button class="animation-btn" onclick="nextHeapsortStep()">
+                        <i class="fas fa-forward"></i> الخطوة التالية
+                    </button>
+                    <button class="animation-btn" onclick="resetHeapsort()">
+                        <i class="fas fa-redo"></i> إعادة التشغيل
+                    </button>
+                    <button class="animation-btn" onclick="autoPlayHeapsort()">
+                        <i class="fas fa-play"></i> تشغيل تلقائي
+                    </button>
+                </div>
+                
+                <div class="file-label-animation" id="heapsortStatus">
+                    الحالة: بناء الكومة
+                </div>
+                
+                <div class="status-container">
+                    <div id="heapsortStep">الخطوة: 0/10</div>
+                    <div id="heapsortProgress">التقدم: 0%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="heapsortProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- مثال تفصيلي -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-list-alt"></i> مثال تفصيلي</h2>
+            
+            <div class="explanation-box">
+                <h3><i class="fas fa-calculator"></i> مثال: فرز المصفوفة [9, 6, 3, 5, 8, 2, 18] باستخدام Min-Heap</h3>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>بناء الكومة:</strong> تحويل المصفوفة إلى Min-Heap
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>استخراج العناصر:</strong> استخراج العنصر الأصغر (الجذر) ووضعه في بداية المصفوفة
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>إعادة بناء الكومة:</strong> تطبيق Heapify على الجذر الجديد
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>تكرار العملية:</strong> تكرار الخطوات حتى اكتمال الفرز
+                </div>
+            </div>
+            
+            <div class="visual-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Sorting_heapsort_anim.gif" alt="Heapsort Animation" style="max-width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+            </div>
+        </section>
+        
+        <!-- كود الخوارزمية -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-code"></i> كود الخوارزمية بلغة C++</h2>
+            
+            <div class="code-block">
+                <pre>
+<span class="code-comment">// دالة لتنفيذ عملية Heapify</span>
+<span class="code-keyword">void</span> <span class="code-function">heapify</span>(<span class="code-keyword">int</span> arr[], <span class="code-keyword">int</span> n, <span class="code-keyword">int</span> i) {
+    <span class="code-keyword">int</span> largest = i; <span class="code-comment">// تهيئة الأكبر كجذر</span>
+    <span class="code-keyword">int</span> left = 2 * i + 1; <span class="code-comment">// الابن الأيسر</span>
+    <span class="code-keyword">int</span> right = 2 * i + 2; <span class="code-comment">// الابن الأيمن</span>
+
+    <span class="code-comment">// إذا كان الابن الأيسر أكبر من الجذر</span>
+    <span class="code-keyword">if</span> (left < n && arr[left] > arr[largest])
+        largest = left;
+
+    <span class="code-comment">// إذا كان الابن الأيمن أكبر من الجذر</span>
+    <span class="code-keyword">if</span> (right < n && arr[right] > arr[largest])
+        largest = right;
+
+    <span class="code-comment">// إذا لم يكن الجذر هو الأكبر</span>
+    <span class="code-keyword">if</span> (largest != i) {
+        <span class="code-function">swap</span>(arr[i], arr[largest]); <span class="code-comment">// تبديل الجذر مع الابن الأكبر</span>
+        <span class="code-comment">// إعادة تنفيذ Heapify على الشجرة الفرعية</span>
+        <span class="code-function">heapify</span>(arr, n, largest);
+    }
+}
+
+<span class="code-comment">// دالة لتنفيذ خوارزمية Heapsort</span>
+<span class="code-keyword">void</span> <span class="code-function">heapSort</span>(<span class="code-keyword">int</span> arr[], <span class="code-keyword">int</span> n) {
+    <span class="code-comment">// بناء الكومة (إعادة ترتيب المصفوفة)</span>
+    <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = n / 2 - 1; i >= 0; i--)
+        <span class="code-function">heapify</span>(arr, n, i);
+
+    <span class="code-comment">// استخراج عناصر من الكومة واحدا تلو الآخر</span>
+    <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = n - 1; i > 0; i--) {
+        <span class="code-comment">// نقل الجذر الحالي إلى النهاية</span>
+        <span class="code-function">swap</span>(arr[0], arr[i]);
+        <span class="code-comment">// استدعاء heapify على الكومة المخفضة</span>
+        <span class="code-function">heapify</span>(arr, i, 0);
+    }
+}</pre>
+            </div>
+            
+            <div class="explanation-box">
+                <h3><i class="fas fa-lightbulb"></i> شرح الكود:</h3>
+                <ul>
+                    <li><strong>دالة heapify:</strong> تقوم بتحويل شجرة فرعية إلى كومة صحيحة</li>
+                    <li><strong>المعلمات:</strong> arr (المصفوفة)، n (حجم الكومة)، i (العقدة الحالية)</li>
+                    <li><strong>دالة heapSort:</strong> 
+                        <ul>
+                            <li>المرحلة 1: بناء كومة قصوى من المصفوفة</li>
+                            <li>المرحلة 2: استخراج العناصر واحداً تلو الآخر من الكومة</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- تحليل التعقيد الزمني -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> تحليل التعقيد الزمني</h2>
+            
+            <div class="algorithm-analysis">
+                <h3><i class="fas fa-calculator"></i> حساب التعقيد الزمني لخوارزمية Heapsort</h3>
+                
+                <table class="complexity-table">
+                    <tr>
+                        <th>المرحلة</th>
+                        <th>العملية</th>
+                        <th>التعقيد الزمني</th>
+                    </tr>
+                    <tr>
+                        <td>بناء الكومة</td>
+                        <td>تطبيق Heapify على n/2 عنصر</td>
+                        <td>O(n)</td>
+                    </tr>
+                    <tr>
+                        <td>استخراج العناصر</td>
+                        <td>n-1 عملية استخراج</td>
+                        <td>O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>المجموع</td>
+                        <td>بناء الكومة + استخراج العناصر</td>
+                        <td>O(n log n)</td>
+                    </tr>
+                </table>
+                
+                <div class="explanation-box">
+                    <h3><i class="fas fa-lightbulb"></i> تفسير التعقيد الزمني:</h3>
+                    <ul>
+                        <li>بناء الكومة: O(n) - لأن معظم عمليات Heapify تكون على عقد قريبة من الأوراق</li>
+                        <li>استخراج العناصر: O(n log n) - لأننا ننفذ Heapify n-1 مرات، كل منها O(log n)</li>
+                        <li>المجموع: O(n) + O(n log n) = O(n log n)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3 class="comparison-title">مقارنة مع خوارزميات فرز أخرى</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>الخوارزمية</th>
+                            <th>أفضل حالة</th>
+                            <th>متوسط حالة</th>
+                            <th>أسوأ حالة</th>
+                        </tr>
+                        <tr>
+                            <td>Heapsort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Quicksort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n²)</td>
+                        </tr>
+                        <tr>
+                            <td>Mergesort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- إضافة وحذف العناصر -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-plus-circle"></i> إضافة وحذف العناصر من الكومة</h2>
+            
+            <div class="operations-grid">
+                <div class="operation-card">
+                    <h3 class="operation-title"><i class="fas fa-plus"></i> إضافة عنصر جديد</h3>
+                    <ol>
+                        <li>إضافة العنصر الجديد في نهاية الكومة</li>
+                        <li>المقارنة مع الأب وتبديل المواقع إذا لزم الأمر</li>
+                        <li>تكرار الخطوة 2 حتى استعادة خاصية الكومة</li>
+                    </ol>
+                    <div class="example-output">
+                        <strong>مثال:</strong> إضافة العنصر 4 إلى كومة صغرى
+                        <div class="heap-container">
+                            <div class="heap-node root">3</div>
+                            <div class="heap-node">5</div>
+                            <div class="heap-node">6</div>
+                            <div class="heap-node">12</div>
+                            <div class="heap-node">7</div>
+                            <div class="heap-node">11</div>
+                            <div class="heap-node">9</div>
+                            <div class="heap-node">10</div>
+                            <div class="heap-node">18</div>
+                            <div class="heap-node">14</div>
+                            <div class="heap-node active">4</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="operation-card">
+                    <h3 class="operation-title"><i class="fas fa-minus"></i> حذف عنصر</h3>
+                    <ol>
+                        <li>استبدال العنصر المطلوب حذفه بالعنصر الأخير</li>
+                        <li>حذف العنصر الأخير</li>
+                        <li>تطبيق Heapify على الموقع الجديد</li>
+                    </ol>
+                    <div class="example-output">
+                        <strong>مثال:</strong> حذف العنصر 5 من كومة صغرى
+                        <div class="heap-container">
+                            <div class="heap-node root">3</div>
+                            <div class="heap-node active">14</div>
+                            <div class="heap-node">6</div>
+                            <div class="heap-node">12</div>
+                            <div class="heap-node">18</div>
+                            <div class="heap-node">11</div>
+                            <div class="heap-node">9</div>
+                            <div class="heap-node">10</div>
+                            <div class="heap-node">7</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- أسئلة وأجوبة -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> أسئلة وأجوبة</h2>
+            
+            <div class="explanation-box">
+                <h3><i class="fas fa-question"></i> ما الفرق بين Max-Heap و Min-Heap؟</h3>
+                <p>في Max-Heap تكون قيمة كل عقدة أكبر من أو تساوي قيم أولادها، بينما في Min-Heap تكون قيمة كل عقدة أقل من أو تساوي قيم أولادها.</p>
+                
+                <h3><i class="fas fa-question"></i> لماذا نبدأ بناء الكومة من الفهرس n/2 - 1؟</h3>
+                <p>لأن العقد من الفهرس n/2 - 1 إلى n-1 هي العقد الورقية، ولا تحتاج إلى عملية Heapify. لذلك نبدأ من أول عقدة غير ورقية.</p>
+                
+                <h3><i class="fas fa-question"></i> هل خوارزمية Heapsort مستقرة؟</h3>
+                <p>لا، Heapsort ليست خوارزمية فرز مستقرة لأنها قد تغير الترتيب النسبي للعناصر المتساوية.</p>
+                
+                <h3><i class="fas fa-question"></i> ما هي التطبيقات العملية لخوارزمية Heapsort؟</h3>
+                <ul>
+                    <li>أنظمة التشغيل (إدارة الذاكرة)</li>
+                    <li>قواعد البيانات (فرز البيانات الكبيرة)</li>
+                    <li>أنظمة الزمن الحقيقي (Real-time systems)</li>
+                    <li>خوارزميات البحث عن المسار الأقصر (Dijkstra)</li>
+                </ul>
+            </div>
+        </section>
+        
+        <footer>
+            <p>جامعة حمص - كلية الهندسة المعلوماتية | الخوارزميات وبنى المعطيات 2 | المحاضرة 2</p>
+            <p>إعداد: <span class="team-name">فريق Pixel Team</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات لمحاكاة Heapsort
+        let heapsortData = {
+            step: 0,
+            maxSteps: 10,
+            array: [9, 6, 3, 5, 8, 2, 18],
+            heapSize: 7,
+            currentHeapify: -1
+        };
+        
+        // تحديث شريط التقدم
+        function updateProgress(step, maxSteps) {
+            const percentage = Math.round((step / maxSteps) * 100);
+            document.getElementById('heapsortProgress').textContent = `التقدم: ${percentage}%`;
+            document.getElementById('heapsortProgressBar').style.width = `${percentage}%`;
+            document.getElementById('heapsortStep').textContent = `الخطوة: ${step}/${maxSteps}`;
+        }
+        
+        // تهيئة المحاكاة
+        function initHeapsort() {
+            const container = document.getElementById('heapsortArray');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < heapsortData.array.length; i++) {
+                const element = document.createElement('div');
+                element.className = 'array-element';
+                
+                if (heapsortData.step < 3 && i === heapsortData.currentHeapify) {
+                    element.classList.add('active');
+                }
+                
+                if (heapsortData.step >= 4 && i >= heapsortData.heapSize) {
+                    element.classList.add('sorted');
+                }
+                
+                if (i === 0 && heapsortData.step >= 3) {
+                    element.classList.add('active');
+                }
+                
+                element.textContent = heapsortData.array[i];
+                container.appendChild(element);
+            }
+            
+            // تحديث حالة المحاكاة
+            let status = '';
+            if (heapsortData.step === 0) status = 'بناء الكومة: تطبيق Heapify على العنصر 2 (القيمة 3)';
+            else if (heapsortData.step === 1) status = 'بناء الكومة: تطبيق Heapify على العنصر 1 (القيمة 6)';
+            else if (heapsortData.step === 2) status = 'بناء الكومة: تطبيق Heapify على العنصر 0 (القيمة 9)';
+            else if (heapsortData.step === 3) status = 'الكومة مبنية بنجاح!';
+            else if (heapsortData.step === 4) status = 'تبديل الجذر (2) مع العنصر الأخير (18)';
+            else if (heapsortData.step === 5) status = 'تصغير حجم الكومة إلى 6';
+            else if (heapsortData.step === 6) status = 'تطبيق Heapify على الجذر الجديد (18)';
+            else if (heapsortData.step === 7) status = 'تبديل الجذر (3) مع العنصر الأخير (9)';
+            else if (heapsortData.step === 8) status = 'تصغير حجم الكومة إلى 5';
+            else if (heapsortData.step === 9) status = 'تطبيق Heapify على الجذر الجديد (9)';
+            else if (heapsortData.step === 10) status = 'اكتمل الفرز بنجاح!';
+            
+            document.getElementById('heapsortStatus').textContent = `الحالة: ${status}`;
+            updateProgress(heapsortData.step, heapsortData.maxSteps);
+        }
+        
+        // الخطوة التالية في Heapsort
+        function nextHeapsortStep() {
+            if (heapsortData.step >= heapsortData.maxSteps) return;
+            
+            heapsortData.step++;
+            
+            if (heapsortData.step === 1) {
+                heapsortData.currentHeapify = 2; // تطبيق Heapify على العنصر 2
+            }
+            else if (heapsortData.step === 2) {
+                heapsortData.currentHeapify = 1; // تطبيق Heapify على العنصر 1
+                // محاكاة عملية Heapify
+                if (heapsortData.array[1] > heapsortData.array[3] || heapsortData.array[1] > heapsortData.array[4]) {
+                    // في الواقع هنا يجب تطبيق Heapify لكننا نكتفي بالمحاكاة البصرية
+                }
+            }
+            else if (heapsortData.step === 3) {
+                heapsortData.currentHeapify = 0; // تطبيق Heapify على العنصر 0
+                // محاكاة بناء الكومة الكاملة
+                heapsortData.array = [2, 5, 3, 6, 8, 9, 18];
+            }
+            else if (heapsortData.step === 4) {
+                // تبديل الجذر (2) مع العنصر الأخير (18)
+                [heapsortData.array[0], heapsortData.array[6]] = [heapsortData.array[6], heapsortData.array[0]];
+            }
+            else if (heapsortData.step === 5) {
+                // تصغير حجم الكومة
+                heapsortData.heapSize = 6;
+            }
+            else if (heapsortData.step === 6) {
+                // تطبيق Heapify على الجذر الجديد (18)
+                heapsortData.array = [3, 5, 9, 6, 8, 2, 18];
+            }
+            else if (heapsortData.step === 7) {
+                // تبديل الجذر (3) مع العنصر الأخير (9)
+                [heapsortData.array[0], heapsortData.array[5]] = [heapsortData.array[5], heapsortData.array[0]];
+            }
+            else if (heapsortData.step === 8) {
+                // تصغير حجم الكومة
+                heapsortData.heapSize = 5;
+            }
+            else if (heapsortData.step === 9) {
+                // تطبيق Heapify على الجذر الجديد (9)
+                heapsortData.array = [5, 6, 8, 9, 3, 2, 18];
+            }
+            else if (heapsortData.step === 10) {
+                // اكتمال الفرز
+                heapsortData.array = [2, 3, 5, 6, 8, 9, 18];
+            }
+            
+            initHeapsort();
+        }
+        
+        // إعادة تعيين المحاكاة
+        function resetHeapsort() {
+            heapsortData = {
+                step: 0,
+                maxSteps: 10,
+                array: [9, 6, 3, 5, 8, 2, 18],
+                heapSize: 7,
+                currentHeapify: -1
+            };
+            initHeapsort();
+        }
+        
+        // التشغيل التلقائي للمحاكاة
+        function autoPlayHeapsort() {
+            resetHeapsort();
+            const steps = heapsortData.maxSteps;
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                if (i < steps) {
+                    nextHeapsortStep();
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 1500);
+        }
+        
+        // تهيئة المحاكاة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initHeapsort();
+        });
+    </script>
+</body>
+</html>
